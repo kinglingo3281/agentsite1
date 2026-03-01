@@ -26,7 +26,7 @@ const neighborhoods: Neighborhood[] = [
     priceRange: "$1.8M – $6M+",
     vibe: "Private & Serene",
     description: "Incorporated town since 1930 with ~190 residents. Private beach, large wooded lots, steps to downtown Rehoboth.",
-    image: "/images/henlopenacres2.jpg",
+    image: "/images/henlopen-acres-aerial.jpg",
   },
   {
     id: "north-shores",

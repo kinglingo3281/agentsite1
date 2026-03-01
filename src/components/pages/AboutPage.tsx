@@ -50,7 +50,7 @@ export default function AboutPage() {
                 <div className="relative z-[10000] w-full max-w-[560px] mx-auto lg:mx-0">
                   <div className="agent-photo relative w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
                     <Image
-                      src="/images/agent-placeholder.jpg"
+                      src="/images/luxury-home.jpg"
                       alt="Real Estate Agent"
                       width={1120}
                       height={1400}

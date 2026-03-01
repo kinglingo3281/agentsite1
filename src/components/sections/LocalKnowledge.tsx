@@ -9,7 +9,7 @@ export default function LocalKnowledge() {
     <section className="py-16 md:py-24 relative overflow-hidden">
       <div className="absolute inset-0">
         <Image
-          src="/images/team.jpg"
+          src="/images/beach-boardwalk.jpg"
           alt="Local Realtor"
           fill
           className="object-cover"

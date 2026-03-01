@@ -65,7 +65,7 @@ export default function TeamPage() {
       <main>
         <section className="relative h-[500px] sm:h-[550px] overflow-hidden">
           <Image
-            src="/images/team.jpg"
+            src="/images/beach-boardwalk.jpg"
             alt="The Coastal Team"
             fill
             className="object-cover object-top translate-y-[10%] sm:translate-y-0"
@@ -94,7 +94,7 @@ export default function TeamPage() {
                 <div className="relative">
                   <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
                     <Image
-                      src="/images/agent-placeholder.jpg"
+                      src="/images/luxury-home.jpg"
                       alt="Real Estate Agent"
                       fill
                       className="object-cover object-top"

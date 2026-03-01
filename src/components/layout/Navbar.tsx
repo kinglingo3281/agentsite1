@@ -72,7 +72,7 @@ export default function Navbar() {
               className="origin-left scale-[1.2] sm:scale-[1.8] lg:scale-[2.1] lg:-translate-x-8 xl:-translate-x-12"
             >
               <Image
-                src="/images/agent-placeholder.jpg"
+                src="/images/coastal-home.jpg"
                 alt="Agent Name"
                 width={180}
                 height={48}

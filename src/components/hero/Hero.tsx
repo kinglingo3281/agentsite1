@@ -60,7 +60,6 @@ const testimonials = [
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [showSignatureStill, setShowSignatureStill] = useState(false);
   
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -70,8 +69,6 @@ export default function Hero() {
   const contentOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
   const contentY = useTransform(scrollYProgress, [0, 0.3], [0, -50]);
   const nameScale = useTransform(scrollYProgress, [0, 0.3], [1, 0.95]);
-  const videoOpacity = useTransform(scrollYProgress, [0.4, 0.7], [1, 0]);
-  const videoDarken = useTransform(scrollYProgress, [0, 0.6], [0.0, 0.18]);
   const scrollIndicatorOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
 
   useEffect(() => {
@@ -79,19 +76,6 @@ export default function Hero() {
       setActiveIndex((prev) => (prev + 1) % testimonials.length);
     }, 5000);
     return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    const gif = new Image();
-    gif.src = "/images/FA9DB96E---Animation---Image1-fast.gif";
-    const still = new Image();
-    still.src = "/images/FA9DB96E---Animation---Image1-last.png";
-
-    const timer = window.setTimeout(() => {
-      setShowSignatureStill(true);
-    }, 4300);
-
-    return () => window.clearTimeout(timer);
   }, []);
 
   return (
@@ -123,11 +107,6 @@ export default function Hero() {
             background: 'radial-gradient(ellipse at center, transparent 0%, transparent 55%, rgba(0,0,0,0.18) 100%)'
           }}
         />
-        
-        <motion.div 
-          className="absolute inset-0 bg-gradient-to-b from-[var(--charcoal)] via-[var(--slate)]/90 to-[var(--charcoal)]"
-          style={{ opacity: videoDarken }}
-        />
 
         <div className="relative z-10 h-full flex flex-col items-center justify-center md:justify-between pt-20 pb-4 md:pt-16 md:pb-12 overflow-hidden">
           {/* Spacer to push content down from top - hidden on mobile, active on desktop */}
@@ -155,39 +134,25 @@ export default function Hero() {
                 className="mb-0"
               >
                 <div className="relative mx-auto w-full max-w-[280px] sm:max-w-[520px] md:max-w-[720px]">
-                  <img
-                    src="/images/FA9DB96E---Animation---Image1-fast.gif"
-                    alt="Agent Signature"
-                    loading="eager"
-                    decoding="async"
-                    className="w-full h-auto"
-                    style={{
-                      imageRendering: "auto",
-                      filter: "drop-shadow(0 2px 20px rgba(0,0,0,0.5))",
-                      transform: "translateZ(0)",
-                    }}
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = "/images/FA9DB96E---Animation---Image1-last.png";
-                    }}
-                  />
-                  {showSignatureStill && (
-                    <img
-                      src="/images/FA9DB96E---Animation---Image1-last.png"
-                      alt="Agent Signature"
-                      className="absolute inset-0 w-full h-auto z-20"
+                  {/* Cursive handwriting animation */}
+                  <div className="signature-reveal">
+                    <h1
+                      className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-white whitespace-nowrap"
                       style={{
-                        imageRendering: "auto",
+                        fontFamily: "var(--font-signature)",
                         filter: "drop-shadow(0 2px 20px rgba(0,0,0,0.5))",
                         transform: "translateZ(0)",
                       }}
-                    />
-                  )}
+                    >
+                      Agent Name
+                    </h1>
+                  </div>
 
                   <motion.div
                     initial={{ opacity: 0, letterSpacing: "0.2em" }}
                     animate={{ opacity: 1, letterSpacing: "0.3em" }}
-                    transition={{ duration: 1, delay: 0.15, ease: "easeOut" }}
-                    className="relative mt-2 flex justify-center sm:absolute sm:left-1/2 sm:-translate-x-1/2 sm:bottom-[16%] sm:mt-0 z-30"
+                    transition={{ duration: 1, delay: 2.8, ease: "easeOut" }}
+                    className="relative mt-2 flex justify-center z-30"
                   >
                     <span
                       className="text-[10px] sm:text-xs md:text-sm uppercase font-light inline-block"

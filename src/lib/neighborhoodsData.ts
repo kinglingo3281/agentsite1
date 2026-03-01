@@ -1039,7 +1039,7 @@ export const luxuryCommunities: Community[] = [
 Residents enjoy private beach access, a community clubhouse, tennis courts, and the peace of knowing they're part of Delaware's most prestigious address. Architectural guidelines preserve the community's timeless character while allowing for thoughtful updates and new construction.
 
 Homes in Henlopen Acres rarely come on the market, and when they do, they command premium prices. Properties range from classic beach cottages to expansive custom estates, all benefiting from the community's legendary privacy and natural beauty. Just a short walk to downtown Rehoboth's restaurants, shops, and boardwalk.`,
-    image: "/images/henlopenacres2.jpg",
+    image: "/images/henlopen-acres-aerial.jpg",
     highlights: ["Private Beach", "~190 Homes", "Historic 1930"],
     homeCount: "~190",
     yearEstablished: "1930",

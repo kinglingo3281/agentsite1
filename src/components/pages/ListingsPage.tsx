@@ -30,7 +30,7 @@ const allNeighborhoods: Neighborhood[] = [
     id: 1,
     name: "Henlopen Acres",
     location: "Rehoboth Beach",
-    image: "/images/henlopenacres2.jpg",
+    image: "/images/henlopen-acres-aerial.jpg",
     priceRange: "$1.8M – $6M+",
     vibe: "Private & Serene",
     description: "Incorporated town since 1930 with ~190 residents. Private beach, large wooded lots.",

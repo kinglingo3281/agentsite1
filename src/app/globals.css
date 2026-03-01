@@ -266,3 +266,53 @@ video {
     height: -webkit-fill-available;
   }
 }
+
+/* Cursive signature handwriting reveal animation */
+@keyframes signatureReveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@keyframes penCursorGlow {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.signature-reveal {
+  position: relative;
+  display: inline-block;
+}
+
+.signature-reveal h1 {
+  animation: signatureReveal 2.8s cubic-bezier(0.25, 0.1, 0.25, 1) 0.3s both;
+}
+
+.signature-reveal::after {
+  content: '';
+  position: absolute;
+  top: 15%;
+  width: 3px;
+  height: 70%;
+  background: radial-gradient(ellipse, rgba(255,255,255,0.9) 0%, rgba(201,169,98,0.6) 50%, transparent 80%);
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: penCursorGlow 2.8s cubic-bezier(0.25, 0.1, 0.25, 1) 0.3s both;
+  pointer-events: none;
+  box-shadow: 0 0 12px 4px rgba(201,169,98,0.3), 0 0 24px 8px rgba(255,255,255,0.15);
+}

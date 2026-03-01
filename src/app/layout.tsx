@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/agent-placeholder.jpg",
+        url: "/images/coastal-home.jpg",
         width: 800,
         height: 600,
         alt: "Delaware Beach Real Estate Expert",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Agent Name | REALTOR® | Delaware Beach Real Estate",
     description: "Find your perfect coastal home in Delaware. Specializing in Rehoboth Beach, Lewes & Sussex County.",
-    images: ["/images/agent-placeholder.jpg"],
+    images: ["/images/coastal-home.jpg"],
   },
   robots: {
     index: true,
@@ -104,7 +104,7 @@ export default function RootLayout({
               description:
                 "Delaware coastal real estate expert specializing in Rehoboth Beach, Lewes, Dewey Beach, Bethany Beach and Sussex County homes.",
               url: "https://www.yoursite.com",
-              image: "https://www.yoursite.com/images/agent-placeholder.jpg",
+              image: "https://www.yoursite.com/images/coastal-home.jpg",
               logo: "https://www.yoursite.com/icon.png",
               telephone: "(555) 111-1111",
               email: "agent@yourbrokerage.com",

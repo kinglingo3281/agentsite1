@@ -8,7 +8,7 @@ interface VideoBackgroundProps {
 }
 
 export default function VideoBackground({
-  videoSrc = "/images/184011-872413503.mp4",
+  videoSrc = "/images/184011-872413503_small.mp4",
 }: VideoBackgroundProps) {
   const ref = useRef<HTMLDivElement>(null);
 

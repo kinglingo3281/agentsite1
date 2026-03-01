@@ -19,7 +19,7 @@ export const siteConfig = {
     {
       name: "Agent Name",
       role: "Realtor®",
-      image: "/images/agent-placeholder.jpg",
+      image: "/images/coastal-home.jpg",
       bio: "Local agent with deep roots in the community. Expertise you can trust.",
       email: "agent@yourbrokerage.com",
       phone: "(555) 111-1111",

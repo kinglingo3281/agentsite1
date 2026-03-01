@@ -51,7 +51,7 @@ export default function ContactPage() {
             <div className="relative mx-auto md:mx-0">
               <div className="relative w-64 h-80 md:w-72 md:h-96 rounded-2xl overflow-hidden shadow-2xl">
                 <Image
-                  src="/images/agent-placeholder.jpg"
+                  src="/images/luxury-home.jpg"
                   alt="REALTOR®"
                   fill
                   className="object-cover object-top"
