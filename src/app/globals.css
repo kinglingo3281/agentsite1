@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+:root {
+  /* Primary - Navy / Slate Blue */
+  --navy: #1E3A5F;
+  --navy-light: #2C4A6E;
+  --navy-dark: #152A47;
+  --slate-blue: #4A6B8A;
+  
+  /* Secondary - Sand / Blush / Warm Beige */
+  --sand: #F5F0E8;
+  --sand-light: #FAF8F4;
+  --blush: #E8DDD4;
+  --warm-beige: #D9CFC3;
+  --dune: #E5DED4;
+  
+  /* Accent - Gold (sparingly) */
+  --gold: #C9A962;
+  --gold-light: #D4BC7D;
+  
+  /* Neutrals */
+  --charcoal: #2D3436;
+  --slate: #5A6C7D;
+  --white: #FFFFFF;
+  --off-white: #FDFCFA;
+  --cream: #FAF7F2;
+  
+  /* Legacy mappings for compatibility */
+  --seafoam: var(--slate-blue);
+  --seafoam-deep: var(--navy);
+  --espresso: var(--navy);
+  --driftwood-dark: var(--slate);
+  --shell: var(--white);
+  --driftwood: var(--warm-beige);
+  
+  --background: var(--sand);
+  --foreground: var(--charcoal);
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-light: var(--navy-light);
+  --color-navy-dark: var(--navy-dark);
+  --color-slate-blue: var(--slate-blue);
+  --color-sand: var(--sand);
+  --color-sand-light: var(--sand-light);
+  --color-blush: var(--blush);
+  --color-warm-beige: var(--warm-beige);
+  --color-dune: var(--dune);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-charcoal: var(--charcoal);
+  --color-slate: var(--slate);
+  --color-white: var(--white);
+  --color-off-white: var(--off-white);
+  --color-cream: var(--cream);
+  --color-seafoam: var(--seafoam);
+  --color-seafoam-deep: var(--seafoam-deep);
+  --color-espresso: var(--espresso);
+  --color-driftwood-dark: var(--driftwood-dark);
+  --color-shell: var(--shell);
+  --color-driftwood: var(--driftwood);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-inter);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--seafoam);
+  color: var(--shell);
+}
+
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.agent-photo img,
+.agent-photo > img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+  -ms-interpolation-mode: bicubic;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--espresso) 0%, var(--seafoam-deep) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Elegant gold text with subtle glow */
+.text-shimmer-gold {
+  color: #D4A84B;
+  text-shadow: 
+    0 0 20px rgba(212, 168, 75, 0.4),
+    0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.light-gradient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse 80% 50% at var(--light-x, 30%) var(--light-y, 20%), rgba(126, 181, 168, 0.06), transparent 50%);
+  animation: lightMove 25s ease-in-out infinite;
+}
+
+@keyframes lightMove {
+  0%, 100% {
+    --light-x: 30%;
+    --light-y: 20%;
+  }
+  25% {
+    --light-x: 70%;
+    --light-y: 30%;
+  }
+  50% {
+    --light-x: 60%;
+    --light-y: 70%;
+  }
+  75% {
+    --light-x: 20%;
+    --light-y: 50%;
+  }
+}
+
+.video-scrim-top {
+  background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, transparent 40%);
+}
+
+.video-scrim-center {
+  background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.3) 50%, transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain-overlay,
+  .light-gradient {
+    display: none;
+  }
+  
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile-first touch improvements */
+@media (max-width: 768px) {
+  .grain-overlay {
+    opacity: 0.02;
+  }
+  
+  /* Better tap targets - exclude small indicator elements */
+  button:not(.indicator-dot), a:not(.indicator-dot) {
+    min-height: 44px;
+  }
+  
+  /* Smoother scrolling */
+  html {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Prevent text size adjustment */
+  body {
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+/* Hide native scrollbars (custom carousels) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth scroll snapping for carousels on mobile */
+@media (max-width: 640px) {
+  .scroll-snap-x {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .scroll-snap-center {
+    scroll-snap-align: center;
+  }
+}
+
+/* Safe area insets for notched devices */
+@supports (padding: max(0px)) {
+  .safe-area-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  
+  .safe-area-top {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+}
+
+/* iOS Safari video fixes */
+video {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+/* Prevent iOS zoom on input focus (must be 16px+) */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+  select,
+  textarea,
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  input[type="number"] {
+    font-size: 16px !important;
+  }
+}
+
+/* iOS Safari viewport height fix */
+@supports (height: 100dvh) {
+  .h-screen-safe {
+    height: 100dvh;
+  }
+}
+
+@supports not (height: 100dvh) {
+  .h-screen-safe {
+    height: -webkit-fill-available;
+  }
+}
